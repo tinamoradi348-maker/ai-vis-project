@@ -1,4 +1,4 @@
-### Phase II Findings — Pair B (ResNet-18 Internal Investigation)
+### Phase II Findings — Pair A (ResNet-18 Internal Investigation)
 
 #### 1. Model Weights & Data Alignment
 - **Dataset & Ground-Truth Boxes:** All evaluations use the exact 270 test images defined in `data/split.csv` (sourced from the Kaggle NEU-CLS archive, verified via 100% filename and clean prediction alignment) and ground-truth annotations from `data/boxes.csv`. For the 191 test images with multiple annotated boxes (20 of which include a box of a different defect class), the evaluation mask is the union of all boxes in the image.

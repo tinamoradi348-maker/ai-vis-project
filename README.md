@@ -44,7 +44,8 @@ outputs/
   predictions.csv, train_history.csv   shared starting point for both pairs
 phase1_pairA/   Phase I, AI-aided: explorer.html (open in a browser), build_explorer.py
 phase1_pairB/   Phase I, human-only
-phase2_pairA/  phase2_pairB/
+phase2_pairA/   Phase II, without AI: Grad-CAM box enrichment + t-SNE (first version in first_version_no_ai/)
+phase2_pairB/   Phase II, AI-aided: Grad-CAM lift + feature-space neighbours (UMAP), interactive explorer
 docs/
   video_script_midpoint.md  plan for the midpoint video
 requirements.txt

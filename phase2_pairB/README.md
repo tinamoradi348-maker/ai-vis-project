@@ -1,33 +1,23 @@
-# Phase II – Pair B: inside ResNet-18
+# Phase II – Pair B (with AI): does the model look at the defect, and where do failed images land?
 
-Grad-CAM measured against the defect bounding boxes, and t-SNE of the penultimate embeddings, on the 270 test images from `data/split.csv`.
+AI-aided track (Claude). The full record is in `ai-interactions/phase2_pairB_interactions.md` (log rows `P2-B…`).
 
-## Files
+Same 270 test images (`data/split.csv`), boxes (`data/boxes.csv`), weights (`resnet18_neu.pt`) and noise seeds as Phase I and Pair A, with a different set of techniques:
 
-| File | What it is |
+| Technique | Question |
 | --- | --- |
-| `phase2_pairB_analysis.ipynb` | The full analysis (Colab). Needs `resnet18_neu.pt` uploaded to `/content/`. |
-| `findings.md` | Written findings. |
-| `outputs/gradcam_metrics.csv` | One row per image and condition (270 × 5): prediction, confidence, box area, inside-box share and box-area-normalized enrichment for the predicted and the true class. |
-| `outputs/tsne_embeddings.csv` | t-SNE coordinates for clean, rotate_90 and noise_30 (270 × 3). |
-| `outputs/gradcam_class_condition_heatmap.png` | True-class enrichment by class and condition. |
-| `outputs/gradcam_bbox_enrichment.png` | Predicted-class enrichment, correct vs wrong. |
-| `outputs/gradcam_qualitative_grid.png` | Grad-CAM with boxes for 4 test images under 4 conditions. |
-| `outputs/embedding_collapse_tsne.png` | Embedding projection for clean, rotate_90 and noise_30. |
+| **Grad-CAM lift** = share of Grad-CAM inside the defect boxes ÷ share of the image the boxes cover (1 = chance), for the predicted class (`lift_all`) and the true class (`lift_true`) | When the model fails, does it still look at the defect? |
+| **Feature-space neighbours**: for each test image, the classes of its 10 nearest clean training images in the 512-d embedding, plus a UMAP map | Does a perturbed image really move into another class's region, or does only the last layer flip? |
+| **New conditions**: grayscale noise (one value per pixel) and small rotations (15°, 30°) | Is the noise failure caused by colour noise on grayscale steel? Is the rotation failure only at 90°? |
 
-## How to run
+26 conditions × 270 images = 7,020 rows.
 
-1. Open `phase2_pairB_analysis.ipynb` in Colab and upload `resnet18_neu.pt` to `/content/`.
-2. Run all cells. The notebook clones this repository for `split.csv` and `boxes.csv`, downloads NEU-CLS from Kaggle, and writes the outputs to `/content/phase2_pairB/`.
+## How to run (Colab, ~10 min on a T4 GPU)
 
-## Note on roles and AI use
+1. Open `phase2_pairB_ai.ipynb` in Colab (*File → Upload notebook*), set *Runtime → Change runtime type → T4 GPU*.
+2. Upload `resnet18_neu.pt` to `/content/` (Files panel on the left).
+3. *Runtime → Run all*. The last cell downloads `phase2_pairB_ai_outputs.zip`.
 
-As planned in the main README, Pair B worked **with AI (Claude)** in Phase II. The full interaction record is in `ai-interactions/`.
+## Outputs
 
-After each Colab run, Pair B gave Claude the outputs to check against the CSVs. That review found these problems, and Pair B fixed them in the code and the text:
-
-- the first run did not use the test split from `split.csv`;
-- the inside-box share was confounded by box size (fixed with box-area-normalized enrichment and the per-class heatmap);
-- the noise seed was the same for every image;
-- leftover files from an earlier run were in the output folder;
-- several sentences about the t-SNE plot did not match the plot.
+Results are added after the run.
