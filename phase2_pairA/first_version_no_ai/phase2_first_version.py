@@ -38,7 +38,7 @@ if not os.path.exists(WEIGHTS_PATH):
     if cands:
         WEIGHTS_PATH = cands[0]
     else:
-        raise FileNotFoundError("لطفاً فایل resnet18_neu.pt را از پنل سمت چپ (آیکون پوشه -> Upload) در Colab آپلود کنید!")
+        raise FileNotFoundError("Please upload resnet18_neu.pt in Colab (Files panel -> Upload)")
 print("Found weights at:", WEIGHTS_PATH)
 
 # 2. Download NEU Surface Defect Dataset directly to Colab

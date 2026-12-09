@@ -24,6 +24,8 @@ Grad-CAM measured against the defect bounding boxes, and t-SNE of the penultimat
 
 `first_version_no_ai/` holds Pair A's first version exactly as it was run: `phase2_first_version.py`, its outputs and `findings_first_version.md`. No AI was used for it. The files still use the folder name `phase2_pairB` from the Colab run; we left them unchanged.
 
+**Only edit after the fact:** the repository has to be in English, so on 9 Dec 2026 the one Persian line in Pair A's code (the `FileNotFoundError` message about uploading `resnet18_neu.pt`, in `phase2_pairA_analysis.ipynb` and `first_version_no_ai/phase2_first_version.py`) was translated to English. Claude made this edit at the team's request, because Pair A had no access at the time. No code, logic or output changed.
+
 ## Note on roles and AI use
 
 Pair A worked **without AI** in Phase II, as planned in the main README. After the first run, Reza (Pair B) gave each run to Claude **as a reviewer**; the record is in `ai-interactions/phase2_pairA_ai_review.md` (log rows `P2-R1`–`P2-R6`). The review found these problems, and the team fixed them in the code and the text:

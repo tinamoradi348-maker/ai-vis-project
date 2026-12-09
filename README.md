@@ -31,11 +31,12 @@ Every AI interaction (and every foundation step done with AI) is recorded in `ai
 | Requirement | Where |
 | --- | --- |
 | Phase I code and results | `phase1_pairA/` (with AI), `phase1_pairB/` (without AI) |
-| Phase II code and results | `phase2_pairA/` (without AI; untouched first version in `first_version_no_ai/`), `phase2_pairB/` (with AI) |
+| Phase II code and results | `phase2_pairA/` (without AI; first version as run in `first_version_no_ai/`, only its error message translated), `phase2_pairB/` (with AI) |
 | Shared foundation | `notebooks/`, `data/`, `outputs/` |
 | AI interaction records, both phases | `ai-interactions/` (log `AI_Vis_Record_Log.xlsx` + one readable record per pair and phase) |
 | Phase I reflection | `ai_reflection_midpoint.md` |
 | Final presentation script | `docs/final_script.md` |
+| Final slides | `docs/final_slides.pdf` |
 
 ## Repository structure
 
