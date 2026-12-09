@@ -22,7 +22,7 @@ Grad-CAM measured against the defect bounding boxes, and t-SNE of the penultimat
 
 ## Note on roles and AI use
 
-The plan in the main README was that Pair B works **with AI** in Phase II. That is not what happened. The Pair B analysis code and the findings text were written by Pair B without AI, and the AI-assisted Phase II work was done by Pair A. We report this here and in the final reflection rather than relabelling the tracks.
+The plan in the main README was that Pair B works **with AI** in Phase II. The analysis code and the findings text in this folder were written without AI. A separate AI-aided Phase II notebook (`02_phase2_pairB_v4.ipynb`, on the team Drive) was prepared with Claude but is not part of this folder. Who did which part is explained in the final reflection; we report this rather than relabelling the tracks.
 
 AI was used in one way in this folder: after each run, Pair B asked Claude to check the outputs against the CSVs. That review pointed out problems which Pair B then fixed in the code and text:
 
