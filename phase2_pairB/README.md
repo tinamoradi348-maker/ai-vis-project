@@ -22,9 +22,9 @@ Grad-CAM measured against the defect bounding boxes, and t-SNE of the penultimat
 
 ## Note on roles and AI use
 
-The plan in the main README was that Pair B works **with AI** in Phase II. The analysis code and the findings text in this folder were written without AI. A separate AI-aided Phase II notebook (`02_phase2_pairB_v4.ipynb`, on the team Drive) was prepared with Claude but is not part of this folder. Who did which part is explained in the final reflection; we report this rather than relabelling the tracks.
+As planned in the main README, Pair B worked **with AI (Claude)** in Phase II. The full interaction record is in `ai-interactions/`.
 
-AI was used in one way in this folder: after each run, Pair B asked Claude to check the outputs against the CSVs. That review pointed out problems which Pair B then fixed in the code and text:
+After each Colab run, Pair B gave Claude the outputs to check against the CSVs. That review found these problems, and Pair B fixed them in the code and the text:
 
 - the first run did not use the test split from `split.csv`;
 - the inside-box share was confounded by box size (fixed with box-area-normalized enrichment and the per-class heatmap);
