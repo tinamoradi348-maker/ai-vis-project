@@ -26,6 +26,17 @@ Team: **Classified documents** · Team details: `team-info.json` · Workload: `w
 
 Every AI interaction (and every foundation step done with AI) is recorded in `ai-interactions/`. The Phase I reflection is in `ai_reflection_midpoint.md`.
 
+## Final submission – where to find what
+
+| Requirement | Where |
+| --- | --- |
+| Phase I code and results | `phase1_pairA/` (with AI), `phase1_pairB/` (without AI) |
+| Phase II code and results | `phase2_pairA/` (without AI; untouched first version in `first_version_no_ai/`), `phase2_pairB/` (with AI) |
+| Shared foundation | `notebooks/`, `data/`, `outputs/` |
+| AI interaction records, both phases | `ai-interactions/` (log `AI_Vis_Record_Log.xlsx` + one readable record per pair and phase) |
+| Phase I reflection | `ai_reflection_midpoint.md` |
+| Final presentation script | `docs/final_script.md` |
+
 ## Repository structure
 
 ```
@@ -48,6 +59,7 @@ phase2_pairA/   Phase II, without AI: Grad-CAM box enrichment + t-SNE (first ver
 phase2_pairB/   Phase II, AI-aided: Grad-CAM lift + feature-space neighbours (UMAP), interactive explorer
 docs/
   video_script_midpoint.md  plan for the midpoint video
+  final_script.md           script of the final presentation (per slide, with timings)
 requirements.txt
 ```
 
